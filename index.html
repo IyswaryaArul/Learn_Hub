@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Ignite Your Potential</title>
+    <style>
+        /* --- ROOT SYSTEMS & THEME PALETTE --- */
+        :root {
+            --bg-main: #0B0F19;         /* Midnight deep blue space background */
+            --bg-card: #161F30;         /* Clear electric card contrast */
+            --accent-glow: #00F2FE;     /* Hyper neon cyan */
+            --accent-flash: #4FACFE;    /* Electric operational blue */
+            --text-primary: #FFFFFF;    /* Pure crisp code text */
+            --text-muted: #94A3B8;       /* Calm tech slate gray */
+            --error-color: #FF4A6B;     /* Vibrant notice pink/red */
+            --success-color: #00FF87;   /* Cybernetic bright system green */
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION SYSTEMS --- */
+        .navbar {
+            background-color: rgba(22, 31, 48, 0.95);
+            border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            padding: 0.5rem 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-glow);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-glow), var(--accent-flash));
+            border-radius: 2px;
+        }
+
+        .login-btn-nav {
+            border: 2px solid var(--accent-glow);
+            padding: 0.5rem 1.2rem !important;
+            border-radius: 50px;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .login-btn-nav:hover {
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-flash));
+            color: var(--bg-main) !important;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* --- SPA PAGE VIEWS MANAGEMENT --- */
+        .page-view {
+            display: none;
+            flex-grow: 1;
+        }
+        
+        .page-view.active-view {
+            display: block;
+        }
+
+        .form-wrapper-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            min-height: calc(100vh - 150px);
+        }
+
+        /* --- HERO WRAPPER --- */
+        .hero-section {
+            background: radial-gradient(circle at 80% 20%, rgba(79, 172, 254, 0.15) 0%, transparent 50%), 
+                        linear-gradient(180deg, #111827 0%, var(--bg-main) 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFFFFF 30%, var(--accent-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .primary-cta {
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-flash));
+            color: var(--bg-main);
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.4);
+            border: none;
+        }
+
+        .primary-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.7);
+        }
+
+        .secondary-cta {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .secondary-cta:hover {
+            border-color: var(--accent-glow);
+            background: rgba(0, 242, 254, 0.05);
+            transform: translateY(-3px);
+        }
+
+        /* --- GRID ARRANGEMENT & INTERACTIVE CARDS --- */
+        .section-container, .courses-directory-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-glow);
+            margin: 0.75rem auto 0;
+            border-radius: 2px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .course-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.15);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-glow);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .course-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            padding-right: 3rem;
+        }
+
+        .course-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--accent-glow);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .enroll-card-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 0.8rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .course-card:hover .enroll-card-btn {
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-flash));
+            color: var(--bg-main);
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        /* --- SEARCH LAYOUT SPECIFICATION --- */
+        .search-header {
+            background: linear-gradient(180deg, #161F30 0%, var(--bg-main) 100%);
+            padding: 5rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .search-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        #courseSearch {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background-color: #0F172A;
+            color: white;
+            font-size: 1.05rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        #courseSearch:focus {
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        .results-counter {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- ABOUT MARKETING SECTION --- */
+        .about-section {
+            background-color: #0E1524;
+            padding: 5rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- FORM HANDLING INTERFACES (ENROLL & LOGIN) --- */
+        .form-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 550px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .login-card {
+            max-width: 450px;
+        }
+
+        .form-card h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .form-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background-color: #0F172A;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Validation System Visuals */
+        .input-group.invalid-mode input, .input-group.invalid-mode select {
+            border-color: var(--error-color);
+            background-color: rgba(255, 74, 107, 0.03);
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: none;
+            margin-top: 0.4rem;
+        }
+
+        .input-group.invalid-mode .error-msg {
+            display: block;
+        }
+
+        /* Form Action Settings */
+        .submit-form-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-flash));
+            border: none;
+            border-radius: 8px;
+            color: var(--bg-main);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 1rem;
+        }
+
+        .submit-form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Banner Alert Elements */
+        .success-banner {
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            background-color: rgba(0, 255, 135, 0.1);
+            border: 1px solid var(--success-color);
+            color: #E2FFFA;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Login Configurations */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            user-select: none;
+            gap: 0.5rem;
+        }
+
+        .forgot-link {
+            color: var(--accent-glow);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- FOOTER LAYOUT --- */
+        .main-footer {
+            background-color: #070A12;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        /* --- MOBILE RESPONSIVE MEDIA BREAKPOINTS --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+
+            .form-card {
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div onclick="navigateTo('home')" class="logo">⚡ LearnHub</div>
+            <nav class="nav-links">
+                <a onclick="navigateTo('home')" id="nav-home" class="active">Home</a>
+                <a onclick="navigateTo('courses')" id="nav-courses">Courses</a>
+                <a onclick="navigateTo('enroll')" id="nav-enroll">Enroll</a>
+                <a onclick="navigateTo('login')" id="nav-login" class="login-btn-nav">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="view-home" class="page-view active-view">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Master the Future of Tech</h1>
+                <p>Dive into interactive, high-impact courses designed to take you from absolute beginner to industry expert.</p>
+                <div class="hero-actions">
+                    <button onclick="navigateTo('courses')" class="cta-btn primary-cta">Explore Courses</button>
+                    <button onclick="navigateTo('enroll')" class="cta-btn secondary-cta">Join Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <div class="section-container">
+                <h2 class="section-title">Featured Programs</h2>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="card-badge">Hot</div>
+                        <h3>HTML & CSS Masterclass</h3>
+                        <p>Build stunning, fully responsive modern websites from absolute scratch.</p>
+                        <div class="card-meta">⏱️ 4 Weeks</div>
+                        <button onclick="navigateTo('enroll', 'html-css')" class="enroll-card-btn">Enroll Now</button>
+                    </div>
+                    <div class="course-card">
+                        <div class="card-badge">Popular</div>
+                        <h3>JavaScript Wizards</h3>
+                        <p>Master dynamic web applications, DOM manipulation, and asynchronous ES6+.</p>
+                        <div class="card-meta">⏱️ 6 Weeks</div>
+                        <button onclick="navigateTo('enroll', 'javascript')" class="enroll-card-btn">Enroll Now</button>
+                    </div>
+                    <div class="course-card">
+                        <div class="card-badge">Advanced</div>
+                        <h3>Python & AI Foundations</h3>
+                        <p>Step into data science, automation scripting, and machine learning models.</p>
+                        <div class="card-meta">⏱️ 8 Weeks</div>
+                        <button onclick="navigateTo('enroll', 'python')" class="enroll-card-btn">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-text">
+                    <h2>Why Choose LearnHub?</h2>
+                    <p>We blend cutting-edge curriculum tracks with highly practical exercises. Our layout systems offer a distraction-free environment to optimize your engineering memory retention.</p>
+                    <ul class="features-list">
+                        <li>🚀 <strong>Interactive Learning:</strong> Real-world code challenges.</li>
+                        <li>🔥 <strong>Flashy & Modern UI:</strong> Built to keep you engaged and focused.</li>
+                        <li>🌍 <strong>Global Community:</strong> Study alongside 50,000+ engineers worldwide.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="view-courses" class="page-view">
+        <section class="search-header">
+            <h1>Find Your Perfect Path</h1>
+            <div class="search-box-container">
+                <input type="text" id="courseSearch" placeholder="Type to instantly filter courses (e.g. React, Cyber, SQL)...">
+            </div>
+        </section>
+
+        <section class="courses-directory-section">
+            <p class="results-counter">Showing all available courses</p>
+            
+            <div class="course-grid" id="coursesGrid">
+                <div class="course-card" data-title="HTML & CSS Masterclass">
+                    <h3>HTML & CSS Masterclass</h3>
+                    <p>Learn structural semantic layout design, Flexbox, CSS Grid, and responsive viewports.</p>
+                    <div class="card-meta">⏱️ 4 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'html-css')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="JavaScript Wizards">
+                    <h3>JavaScript Wizards</h3>
+                    <p>Deep-dive into variables, loops, object scoping, APIs, and modern functional patterns.</p>
+                    <div class="card-meta">⏱️ 6 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'javascript')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="React Single Page Apps">
+                    <h3>React Single Page Apps</h3>
+                    <p>Master states, hooks, virtual DOM reconciliations, props, and declarative UX routing.</p>
+                    <div class="card-meta">⏱️ 5 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'react')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Python & AI Foundations">
+                    <h3>Python & AI Foundations</h3>
+                    <p>An easy entrance into OOP structures, automated scripting tools, and backend servers.</p>
+                    <div class="card-meta">⏱️ 8 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'python')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Java Enterprise Systems">
+                    <h3>Java Enterprise Systems</h3>
+                    <p>Object-oriented scaling patterns, spring setups, multithreading logic, and memory controls.</p>
+                    <div class="card-meta">⏱️ 10 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'java')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="SQL & Relational Databases">
+                    <h3>SQL & Relational Databases</h3>
+                    <p>Write highly dynamic queries, table joins, index configurations, and structural schemas.</p>
+                    <div class="card-meta">⏱️ 3 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'sql')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="AWS Cloud Management">
+                    <h3>AWS Cloud Management</h3>
+                    <p>Configure EC2 virtual clusters, S3 buckets, IAM user security, and serverless Lambda architectures.</p>
+                    <div class="card-meta">⏱️ 6 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'aws')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Data Science Analytics">
+                    <h3>Data Science Analytics</h3>
+                    <p>Parse complex information using Pandas libraries, NumPy tables, and data visualizations.</p>
+                    <div class="card-meta">⏱️ 7 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'data-science')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Cyber Security Blueprint">
+                    <h3>Cyber Security Blueprint</h3>
+                    <p>Defend computer architectures with active network sniffing, firewalls, and cryptographic protocols.</p>
+                    <div class="card-meta">⏱️ 9 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'cyber-security')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="DevOps CI/CD Pipelines">
+                    <h3>DevOps CI/CD Pipelines</h3>
+                    <p>Automate deployments safely using clean Docker setups, Kubernetes pods, and build engines.</p>
+                    <div class="card-meta">⏱️ 6 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'devops')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Machine Learning Models">
+                    <h3>Machine Learning Models</h3>
+                    <p>Train supervised and unsupervised models using advanced Scikit-Learn logic workflows.</p>
+                    <div class="card-meta">⏱️ 12 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'machine-learning')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Git & GitHub Workflows">
+                    <h3>Git & GitHub Workflows</h3>
+                    <p>Coordinate developer trees with semantic branching, merge resolutions, and pull requests.</p>
+                    <div class="card-meta">⏱️ 2 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'git-github')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="C++ Engine Programming">
+                    <h3>C++ Engine Programming</h3>
+                    <p>Manipulate hardware pointers directly with highly performant memory management models.</p>
+                    <div class="card-meta">⏱️ 11 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'cpp')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="Mobile UX UI Design">
+                    <h3>Mobile UX UI Design</h3>
+                    <p>Prototype interactive design canvases based on modern interface user psychology research.</p>
+                    <div class="card-meta">⏱️ 4 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'uxui')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+                <div class="course-card" data-title="TypeScript Scaling Apps">
+                    <h3>TypeScript Scaling Apps</h3>
+                    <p>Prevent system runtime crashes by applying strict, secure compiling layer typing to JavaScript.</p>
+                    <div class="card-meta">⏱️ 5 Weeks</div>
+                    <button onclick="navigateTo('enroll', 'typescript')" class="enroll-card-btn">Enroll Now</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="view-enroll" class="page-view">
+        <div class="form-wrapper-section">
+            <div class="form-card">
+                <h2>Course Registration</h2>
+                <p class="form-subtitle">Fill in the fields below to open access immediately.</p>
+                
+                <div id="enrollSuccessBanner" class="success-banner hidden">
+                    🎉 <strong>Registration Complete!</strong> Welcome to LearnHub. Check your inbox for account confirmation credentials.
+                </div>
+
+                <form id="enrollmentForm" novalidate>
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Johnathan Doe">
+                        <span class="error-msg" id="nameError">Name must contain at least 3 letters.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com">
+                        <span class="error-msg" id="emailError">Please input a valid email address.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="10-digit number (e.g. 1234567890)">
+                        <span class="error-msg" id="phoneError">Please provide a valid 10-digit phone number.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="courseDropdown">Target Program</label>
+                        <select id="courseDropdown">
+                            <option value="">-- Choose a Course Track --</option>
+                            <option value="html-css">HTML & CSS Masterclass</option>
+                            <option value="javascript">JavaScript Wizards</option>
+                            <option value="react">React Single Page Apps</option>
+                            <option value="python">Python & AI Foundations</option>
+                            <option value="java">Java Enterprise Systems</option>
+                            <option value="sql">SQL & Relational Databases</option>
+                            <option value="aws">AWS Cloud Management</option>
+                            <option value="data-science">Data Science Analytics</option>
+                            <option value="cyber-security">Cyber Security Blueprint</option>
+                            <option value="devops">DevOps CI/CD Pipelines</option>
+                            <option value="machine-learning">Machine Learning Models</option>
+                            <option value="git-github">Git & GitHub Workflows</option>
+                            <option value="cpp">C++ Engine Programming</option>
+                            <option value="uxui">Mobile UX UI Design</option>
+                            <option value="typescript">TypeScript Scaling Apps</option>
+                        </select>
+                        <span class="error-msg" id="courseError">Please pick a specialized training path.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="messageBox">Additional Notes (Optional)</label>
+                        <textarea id="messageBox" rows="3" placeholder="Tell us about your goals..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-form-btn">Submit Registration 🚀</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <main id="view-login" class="page-view">
+        <div class="form-wrapper-section">
+            <div class="form-card login-card">
+                <h2>Welcome Back</h2>
+                <p class="form-subtitle">Enter your details to resume your progress.</p>
+
+                <div id="loginSuccessBanner" class="success-banner hidden">
+                    🔐 <strong>Access Granted!</strong> Synchronizing workspace profiles...
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="you@example.com">
+                        <span class="error-msg" id="loginEmailError">Please enter a valid email.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••">
+                        <span class="error-msg" id="loginPasswordError">Password must be at least 6 characters.</span>
+                    </div>
+                    <div class="login-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                        <span class="forgot-link" style="cursor:pointer;" onclick="alert('Password reset link successfully simulated to your email inbox!')">Forgot Password?</span>
+                    </div>
+                    <button type="submit" class="submit-form-btn">Unlock Workspace 🔓</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 LearnHub Inc. All rights reserved. | Contact: support@learnhub.com | Phone: +1 (555) 019-2831</p>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. SPA CLIENT-SIDE ROUTING CONTROLLER
+           ========================================================================== */
+        function navigateTo(viewId, autoSelectCourse = null) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active-view');
+            });
+
+            // Remove active classes from navigation links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Activate specific page element view
+            const targetView = document.getElementById(`view-${viewId}`);
+            if (targetView) {
+                targetView.classList.add('active-view');
+            }
+
+            // Sync Nav Highlights
+            const activeNavLink = document.getElementById(`nav-${viewId}`);
+            if (activeNavLink) {
+                activeNavLink.classList.add('active');
+            }
+
+            // Route execution modifications (Auto-inject choice into dropdown)
+            if (viewId === 'enroll' && autoSelectCourse) {
+                const dropdown = document.getElementById('courseDropdown');
+                if (dropdown) {
+                    dropdown.value = autoSelectCourse;
+                }
+            }
+
+            // Smooth transition focus window positioning correction
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ==========================================================================
+               2. LIVE INTERACTIVE FILTER SEARCH ENGINE
+               ========================================================================== */
+            const courseSearchInput = document.getElementById('courseSearch');
+            const coursesGrid = document.getElementById('coursesGrid');
+            
+            if (courseSearchInput && coursesGrid) {
+                const courseCards = coursesGrid.getElementsByClassName('course-card');
+                const counterElement = document.querySelector('.results-counter');
+
+                courseSearchInput.addEventListener('input', (e) => {
+                    const searchTerm = e.target.value.toLowerCase().trim();
+                    let visibleCount = 0;
+
+                    Array.from(courseCards).forEach(card => {
+                        const titleText = card.getAttribute('data-title').toLowerCase();
+                        
+                        if (titleText.includes(searchTerm)) {
+                            card.classList.remove('hidden');
+                            visibleCount++;
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+
+                    if (searchTerm === '') {
+                        counterElement.textContent = "Showing all available courses";
+                    } else {
+                        counterElement.textContent = `Found ${visibleCount} matches for "${e.target.value}"`;
+                    }
+                });
+            }
+
+            /* ==========================================================================
+               3. ENROLLMENT INPUT REGISTRATION VALIDATION
+               ========================================================================== */
+            const enrollmentForm = document.getElementById('enrollmentForm');
+            const enrollSuccessBanner = document.getElementById('enrollSuccessBanner');
+
+            if (enrollmentForm) {
+                enrollmentForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const nameInput = document.getElementById('fullName');
+                    const emailInput = document.getElementById('email');
+                    const phoneInput = document.getElementById('phone');
+                    const dropdownInput = document.getElementById('courseDropdown');
+
+                    let formIsValid = true;
+
+                    // Name validation setup
+                    if (nameInput.value.trim().length < 3) {
+                        markAsInvalid(nameInput);
+                        formIsValid = false;
+                    } else {
+                        markAsValid(nameInput);
+                    }
+
+                    // Strict Regex structure check
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(emailInput.value.trim())) {
+                        markAsInvalid(emailInput);
+                        formIsValid = false;
+                    } else {
+                        markAsValid(emailInput);
+                    }
+
+                    // 10 numeric units evaluation rules
+                    const phoneRegex = /^\d{10}$/;
+                    if (!phoneRegex.test(phoneInput.value.trim().replace(/[-() ]/g, ""))) {
+                        markAsInvalid(phoneInput);
+                        formIsValid = false;
+                    } else {
+                        markAsValid(phoneInput);
+                    }
+
+                    // Select options check
+                    if (dropdownInput.value === "") {
+                        markAsInvalid(dropdownInput);
+                        formIsValid = false;
+                    } else {
+                        markAsValid(dropdownInput);
+                    }
+
+                    if (formIsValid) {
+                        enrollSuccessBanner.classList.remove('hidden');
+                        enrollmentForm.reset();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        setTimeout(() => { enrollSuccessBanner.classList.add('hidden'); }, 6000);
+                    }
+                });
+            }
+
+            /* ==========================================================================
+               4. SECURE ACCESS ACCOUNT VALIDATION
+               ========================================================================== */
+            const loginForm = document.getElementById('loginForm');
+            const loginSuccessBanner = document.getElementById('loginSuccessBanner');
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const loginEmail = document.getElementById('loginEmail');
+                    const loginPass = document.getElementById('loginPassword');
+                    let loginValid = true;
+
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(loginEmail.value.trim())) {
+                        markAsInvalid(loginEmail);
+                        loginValid = false;
+                    } else {
+                        markAsValid(loginEmail);
+                    }
+
+                    if (loginPass.value.length < 6) {
+                        markAsInvalid(loginPass);
+                        loginValid = false;
+                    } else {
+                        markAsValid(loginPass);
+                    }
+
+                    if (loginValid) {
+                        loginSuccessBanner.classList.remove('hidden');
+                        loginForm.reset();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        setTimeout(() => { loginSuccessBanner.classList.add('hidden'); }, 6000);
+                    }
+                });
+            }
+
+            /* Helper UI modifier shortcuts */
+            function markAsInvalid(inputElement) {
+                inputElement.parentElement.classList.add('invalid-mode');
+            }
+
+            function markAsValid(inputElement) {
+                inputElement.parentElement.classList.remove('invalid-mode');
+            }
+        });
+    </script>
+</body>
+</html>
